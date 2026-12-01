@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Local environment files (keep safe, committed examples are explicitly allowed)
+.env
+.env.*
+!.env.example
+!.env.test.example
