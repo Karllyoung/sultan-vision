@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sultan Vision — Your Visual Experience, Reimagined</title>
+<style>
+:root{--bg:#070912;--panel:#101525;--panel2:#151d32;--line:#26314d;--blue:#35baff;--purple:#9b6cff;--muted:#98a6c4;--white:#eef4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1c1740 0,transparent 34%),radial-gradient(ellipse at 0% 30%,#09253a 0,transparent 30%),var(--bg);color:var(--white);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;color:white;background:linear-gradient(100deg,#168bd5,#7651d8);font-weight:700}
+.shell{display:flex;min-height:100vh}.side{width:245px;padding:25px 17px;background:#090e1beF;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin:4px 0 30px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;text-align:left;color:#aebbd5;font-weight:600}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#153451,#241d48);color:white;border:1px solid #344d78}
+.sidebottom{position:absolute;bottom:22px;left:18px;right:18px;color:var(--muted);font-size:12px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px clamp(18px,4vw,55px) 60px;max-width:1600px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px;font-weight:800}.top h1{font-size:clamp(25px,4vw,36px);margin:4px 0}.muted{color:var(--muted)}.actions{display:flex;gap:9px;align-items:center}.ghost{background:#151d30;border:1px solid var(--line);color:#dce7ff}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#20b9f3,#8554dd);font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#121a2c,#0e1423);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 12px 35px #0003}.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}.span3{grid-column:span 3}
+.hero{padding:30px;background:radial-gradient(circle at 80% 20%,#3c237c 0,transparent 35%),linear-gradient(110deg,#102b43,#17132d);min-height:205px}.hero h2{font-size:clamp(25px,4vw,38px);max-width:650px;line-height:1.12;margin:10px 0}.hero p{max-width:580px;color:#bac8e2}
+.stat{font-size:28px;font-weight:900;margin-top:8px}.card h3{margin:0 0 10px;font-size:17px}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#132d43;color:#69cbff;font-size:11px;font-weight:800}.bar{height:8px;border-radius:8px;background:#222d45;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:68%}
+.page{display:none}.page.active{display:block}.feature{display:flex;gap:13px;align-items:flex-start}.ico{width:40px;height:40px;border-radius:12px;background:#172c48;display:grid;place-items:center;font-size:20px}
+label{display:block;color:#b8c6df;font-size:13px;margin:13px 0 6px}input,select{width:100%;background:#080e1b;color:white;border:1px solid #33405e;border-radius:9px;padding:11px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}.range{accent-color:#36baff}.preview{height:180px;border:1px dashed #425476;border-radius:12px;display:grid;place-items:center;color:#9baaca;text-align:center;padding:20px}
+.preset{background:#111d32;border:1px solid #2c3d60;border-radius:12px;padding:14px;cursor:pointer}.preset:hover{border-color:var(--blue)}
+.plan{border:1px solid #344365;border-radius:15px;padding:18px}.plan.premium{background:linear-gradient(145deg,#1b1c3e,#11192b);border-color:#7456ca}
+footer{color:#72809d;font-size:12px;margin-top:30px}
+@media(max-width:850px){.side{width:72px;padding:18px 9px}.logo{font-size:0}.logo:after{content:"SV";font-size:20px;color:var(--blue)}.tag{display:none}.nav button{font-size:0;text-align:center;padding:13px 5px}.nav button span{font-size:18px}.sidebottom{display:none}.main{margin-left:72px;width:calc(100% - 72px);padding:20px 14px}.span8,.span6,.span4,.span3{grid-column:span 12}.top{align-items:flex-start}.actions .ghost{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div class="logo">SULTAN <span>VISION</span></div><div class="tag">YOUR VISUAL EXPERIENCE, REIMAGINED</div>
+<nav class="nav">
+<button class="active" data-page="dashboard"><span>⌂</span>　Dashboard</button>
+<button data-page="graphics"><span>✧</span>　Graphics Lab</button>
+<button data-page="performance"><span>▥</span>　Performance</button>
+<button data-page="rewards"><span>♜</span>　Rewards</button>
+<button data-page="membership"><span>◇</span>　Membership</button>
+<button data-page="settings"><span>⚙</span>　Settings</button>
+<button data-page="help"><span>?</span>　Help Centre</button>
+</nav><div class="sidebottom">SULTAN VISION · PREVIEW BUILD<br>v1.0.0 · Not connected to live accounts</div></aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">WELCOME TO YOUR VISUAL HQ</div><h1 id="pageTitle">Dashboard</h1><div class="muted" id="pageSub">Your visual command centre.</div></div><div class="actions"><select id="lang" class="ghost" style="width:auto"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select><button class="ghost" onclick="showLogin()">Sign in</button><div class="avatar">S</div></div></header>
+
+<section class="page active" id="dashboard"><div class="grid">
+<div class="card hero span12"><span class="pill">NEXT-GEN VISUAL PLATFORM</span><h2>Make every frame feel <span style="color:#69caff">extraordinary.</span></h2><p>Explore visual enhancement tools, save your favourite looks and unlock more creative control with Sultan Vision.</p><button onclick="go('graphics')">Open Graphics Lab　→</button></div>
+<div class="card span3"><div class="muted">SV POINTS</div><div class="stat">500</div><small class="muted">Demo welcome balance</small></div>
+<div class="card span3"><div class="muted">DAILY REWARD</div><div class="stat">+50</div><small class="muted">Demo claim value</small></div>
+<div class="card span3"><div class="muted">MEMBERSHIP</div><div class="stat" style="font-size:23px">FREE</div><small class="muted">Explore core tools</small></div>
+<div class="card span3"><div class="muted">SAVED PRESETS</div><div class="stat">03</div><small class="muted">Sample account data</small></div>
+<div class="card span8"><h3>Explore Sultan Vision</h3><div class="grid">
+<div class="feature span6"><div class="ico">✧</div><div><b>Graphics Lab</b><div class="muted">Enhance selected images with visual controls.</div></div></div>
+<div class="feature span6"><div class="ico">▥</div><div><b>Performance Hub</b><div class="muted">Learn about your device and graphics settings.</div></div></div>
+<div class="feature span6"><div class="ico">♜</div><div><b>Rewards</b><div class="muted">Preview welcome and daily reward features.</div></div></div>
+<div class="feature span6"><div class="ico">◇</div><div><b>Premium</b><div class="muted">Compare membership plans.</div></div></div></div></div>
+<div class="card span4"><h3>Visual profile</h3><div class="muted">Starter profile</div><div class="bar"><i></i></div><small class="muted">Profile completion · 68%</small><p><button class="ghost" onclick="go('settings')">Edit settings</button></p></div>
+</div></section>
+
+<section class="page" id="graphics"><div class="grid">
+<div class="card span8"><h3>Image Enhancement Studio</h3><p class="muted">Choose an image from your device. Adjustments are applied locally in this browser demo.</p><input type="file" id="file" accept="image/*"><div class="preview" id="preview">Your image preview will appear here</div><div class="row"><div><label>Sharpness</label><input class="range" type="range" id="sharp" min="0" max="100" value="20"></div><div><label>Contrast</label><input class="range" type="range" id="contrast" min="50" max="180" value="100"></div><div><label>Brightness</label><input class="range" type="range" id="bright" min="50" max="160" value="100"></div></div><p><button onclick="applyFilters()">Apply preview</button> <button class="ghost" onclick="resetFilters()">Reset</button> <button class="ghost" onclick="saveImage()">Save image</button></p></div>
+<div class="card span4"><h3>Visual Presets</h3><div class="grid"><div class="preset span12" onclick="preset(125,112,105)"><b>01 · Cinematic</b><div class="muted">Deep contrast and rich tones</div></div><div class="preset span12" onclick="preset(145,120,108)"><b>02 · Ultra Detail</b><div class="muted">Sharper and brighter finish</div></div><div class="preset span12" onclick="preset(110,105,115)"><b>03 · Soft Glow</b><div class="muted">Soft, luminous appearance</div></div></div><p class="muted" style="font-size:12px">This is image processing only. It does not inject into or modify the Roblox client.</p></div>
+</div></section>
+
+<section class="page" id="performance"><div class="grid"><div class="card span12"><h3>Performance Centre</h3><p class="muted">Device monitoring requires a separately installed desktop application. A website cannot reliably read live GPU temperature, FPS or system metrics.</p><div class="row"><div class="card"><div class="muted">GPU SUPPORT</div><h2>Intel · AMD · NVIDIA</h2><small class="muted">Compatibility depends on driver and device.</small></div><div class="card"><div class="muted">RECOMMENDED MODE</div><h2>Balanced</h2><small class="muted">Start with stable settings, then increase quality.</small></div></div></div><div class="card span6"><h3>Quality checklist</h3><p>✓ Update graphics drivers</p><p>✓ Keep enough free storage</p><p>✓ Close unnecessary background apps</p></div><div class="card span6"><h3>Future desktop features</h3><p>GPU/CPU monitoring, FPS overlay in our own app, device detection and hardware-aware presets.</p><span class="pill">PLANNED</span></div></div></section>
+
+<section class="page" id="rewards"><div class="grid"><div class="card hero span12"><span class="pill">SULTAN REWARDS</span><h2>Every visit brings you closer.</h2><p>Collect points, build your streak and explore member benefits.</p></div><div class="card span6"><div class="muted">YOUR DEMO BALANCE</div><div class="stat">500 <small style="font-size:14px;color:#9aafd0">SV POINTS</small></div><p class="muted">Sample balance only. Not cash and not redeemable.</p></div><div class="card span6"><h3>Daily reward</h3><p class="muted">Claim your daily demo reward.</p><button onclick="claim()">Claim +50 Points</button><p id="claimMsg" class="muted"></p></div><div class="card span12"><h3>Reward roadmap</h3><p>Welcome Bonus · Daily login streaks · Achievements · Referral rewards</p><small class="muted">Real rewards need a secure account database and server-side anti-abuse checks.</small></div></div></section>
+
+<section class="page" id="membership"><div class="grid"><div class="card span12"><h3>Choose your visual journey</h3><p class="muted">Freemium membership concept.</p></div><div class="card plan span6"><span class="pill">START HERE</span><h2>Free</h2><div class="stat">RM0</div><p>• Basic image adjustments</p><p>• Starter presets</p><p>• Community help</p><button class="ghost">Current demo plan</button></div><div class="card plan premium span6"><span class="pill">MORE CREATIVE POWER</span><h2>Premium</h2><div class="stat">Coming soon</div><p>• Advanced enhancement tools</p><p>• Premium preset library</p><p>• Higher AI processing limits</p><button onclick="alert('Premium checkout is not connected in this prototype.')">Explore Premium</button></div></div></section>
+
+<section class="page" id="settings"><div class="grid"><div class="card span8"><h3>Preferences</h3><label>Display language</label><select id="lang2" onchange="setLang(this.value)"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select><label>Appearance</label><select><option>Dark Luxury</option></select><label>Account email</label><input placeholder="Not signed in" disabled><p class="muted">Language selector is a working preview. Account settings become available after authentication is connected.</p></div><div class="card span4"><h3>Account security</h3><p>Google sign-in</p><p>Email sign-in</p><p>Secure session management</p><span class="pill">AUTHENTICATION PLANNED</span></div></div></section>
+
+<section class="page" id="help"><div class="grid"><div class="card span12"><h3>Help Centre</h3><details open><summary>Does Sultan Vision improve Roblox graphics live?</summary><p class="muted">Not in this prototype. The current Graphics Lab enhances images selected by the user. Live client modification or injection is not included.</p></details><hr style="border-color:#26314d"><details><summary>Is Google login active?</summary><p class="muted">No. The login screen is a visual preview. Real Google OAuth needs a configured authentication provider and backend.</p></details><hr style="border-color:#26314d"><details><summary>Are SV Points real?</summary><p class="muted">No. Points shown here are demo values only. A secure server-side rewards ledger is required before launch.</p></details></div></div></section>
+<footer>© 2026 SULTAN VISION · Prototype preview. Features marked demo are not connected to production services.</footer>
+</main></div>
+
+<div id="loginModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:9;place-items:center;padding:20px"><div class="card" style="width:min(420px,100%);position:relative"><button class="ghost" style="float:right;padding:5px 10px" onclick="hideLogin()">✕</button><div class="logo">SULTAN <span>VISION</span></div><h2>Welcome back</h2><p class="muted">Sign in to your visual universe.</p><button style="width:100%;background:#f4f6fb;color:#20283a" onclick="alert('Google OAuth is not connected yet.')">Continue with Google</button><label>Email address</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="Enter password"><p><button style="width:100%" onclick="alert('Authentication is a UI preview. Connect Supabase to activate accounts.')">Sign in</button></p><small class="muted">New here? Create account · Demo only</small></div></div>
+
+<script>
+const names={dashboard:['Dashboard','Your visual command centre.'],graphics:['Graphics Lab','Enhance images and explore visual presets.'],performance:['Performance Centre','Understand compatibility and performance options.'],rewards:['Sultan Rewards','Welcome Bonus and Daily Rewards.'],membership:['Membership','Choose your Free or Premium experience.'],settings:['Settings','Personalise your Sultan Vision experience.'],help:['Help Centre','Answers about the current prototype.']};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=names[id][0];document.getElementById('pageSub').textContent=names[id][1];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function showLogin(){document.getElementById('loginModal').style.display='grid'}function hideLogin(){document.getElementById('loginModal').style.display='none'}
+let original=null, imgEl=null;
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);original=new Image();original.onload=()=>{imgEl=document.createElement('canvas');imgEl.width=original.naturalWidth;imgEl.height=original.naturalHeight;draw();const p=document.getElementById('preview');p.innerHTML='';p.appendChild(imgEl);imgEl.style.maxWidth='100%';imgEl.style.maxHeight='100%'};original.src=url});
+function draw(){if(!imgEl||!original)return;const c=imgEl.getContext('2d');c.filter=`contrast(${document.getElementById('contrast').value}%) brightness(${document.getElementById('bright').value}%)`;c.drawImage(original,0,0);c.filter='none';}
+function applyFilters(){draw();if(imgEl){const sharp=Number(document.getElementById('sharp').value);if(sharp>0){const c=imgEl.getContext('2d');c.save();c.globalAlpha=Math.min(.35,sharp/300);c.filter='contrast(145%)';c.drawImage(original,0,0);c.restore();}}}
+function resetFilters(){['sharp','contrast','bright'].forEach((id,i)=>document.getElementById(id).value=[20,100,100][i]);draw()}
+function preset(a,b,c){document.getElementById('sharp').value=a-100;document.getElementById('contrast').value=b;document.getElementById('bright').value=c;applyFilters()}
+function saveImage(){if(!imgEl){alert('Please choose an image first.');return}const a=document.createElement('a');a.download='sultan-vision-enhanced.png';a.href=imgEl.toDataURL('image/png');a.click()}
+let points=500;function claim(){const msg=document.getElementById('claimMsg');if(localStorage.getItem('svClaimedDate')===new Date().toDateString()){msg.textContent='Daily demo reward already claimed today.';return}localStorage.setItem('svClaimedDate',new Date().toDateString());points+=50;msg.textContent='Demo reward claimed! Your demo balance is now '+points+' SV Points.'}
+const translations={ms:{Dashboard:'Papan Pemuka','Your visual command centre.':'Pusat kawalan visual anda.','Graphics Lab':'Makmal Grafik','Performance Centre':'Pusat Prestasi','Sultan Rewards':'Ganjaran Sultan','Membership':'Keahlian','Settings':'Tetapan','Help Centre':'Pusat Bantuan','WELCOME TO YOUR VISUAL HQ':'SELAMAT DATANG KE PUSAT VISUAL ANDA'}};
+function setLang(v){document.getElementById('lang').value=v;document.getElementById('lang2').value=v;if(v==='ms'){document.querySelectorAll('.nav button').forEach(b=>{const id=b.dataset.page;b.lastChild.textContent='　'+(translations.ms[names[id][0]]||names[id][0])});document.getElementById('pageTitle').textContent=translations.ms[document.getElementById('pageTitle').textContent]||document.getElementById('pageTitle').textContent;}else{document.querySelectorAll('.nav button').forEach(b=>{const id=b.dataset.page;b.lastChild.textContent='　'+names[id][0]});go(document.querySelector('.page.active').id)}}
+document.getElementById('lang').addEventListener('change',e=>setLang(e.target.value));
+</script>
+</body></html>
